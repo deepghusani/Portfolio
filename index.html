@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deep Ghusani | Security Analyst & Bug Bounty Hunter</title>
+<title>💀 Deep Ghusani | Security Analyst & Bug Bounty Hunter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -71,28 +71,47 @@ body {
 /* ===== CUSTOM CURSOR ===== */
 .cursor {
   position: fixed; top: 0; left: 0; z-index: 9999;
-  pointer-events: none; mix-blend-mode: difference;
+  pointer-events: none;
 }
 .cursor-dot {
-  width: 8px; height: 8px;
-  background: var(--accent);
+  width: 5px; height: 5px;
+  background: #fff;
   border-radius: 50%;
   transform: translate(-50%,-50%);
   position: absolute;
-  transition: transform 0.1s;
+  box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent);
+  transition: transform 0.08s, width 0.2s, height 0.2s;
 }
 .cursor-ring {
-  width: 36px; height: 36px;
-  border: 1.5px solid var(--accent);
+  width: 32px; height: 32px;
+  border: 1px solid var(--accent);
   border-radius: 50%;
   transform: translate(-50%,-50%);
   position: absolute;
-  transition: transform 0.15s ease, width 0.2s, height 0.2s;
-  opacity: 0.6;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.2s;
+  opacity: 0.85;
 }
+/* crosshair lines */
+.cursor-ring::before, .cursor-ring::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  opacity: 0.5;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+}
+.cursor-ring::before { width: 1px; height: 120%; }
+.cursor-ring::after  { width: 120%; height: 1px; }
 body:has(a:hover) .cursor-ring,
 body:has(button:hover) .cursor-ring {
-  width: 60px; height: 60px;
+  width: 52px; height: 52px;
+  border-color: var(--accent2);
+}
+body:has(a:hover) .cursor-dot,
+body:has(button:hover) .cursor-dot {
+  width: 4px; height: 4px;
+  background: var(--accent2);
+  box-shadow: 0 0 10px var(--accent2);
 }
 
 /* ===== BACKGROUND ===== */
@@ -149,6 +168,8 @@ nav {
 }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { transform: scaleX(1); }
 .theme-toggle {
   background: var(--accent-dim);
   border: 1px solid var(--border-bright);
@@ -550,21 +571,75 @@ footer {
 }
 
 /* ===== GLITCH ===== */
-@keyframes glitch {
-  0%,100%{clip-path:inset(0 0 95% 0);transform:translate(-2px,0)}
-  10%{clip-path:inset(40% 0 50% 0);transform:translate(2px,0)}
-  20%{clip-path:inset(80% 0 10% 0);transform:translate(-2px,0)}
-  30%{clip-path:inset(20% 0 70% 0);transform:translate(1px,0)}
+@keyframes glitch1 {
+  0%,94%,100% { clip-path: inset(100% 0 0 0); transform: translate(0,0); }
+  95% { clip-path: inset(8% 0 78% 0); transform: translate(-4px, 0); }
+  96% { clip-path: inset(45% 0 40% 0); transform: translate(4px, 0); }
+  97% { clip-path: inset(70% 0 15% 0); transform: translate(-3px, 0); }
+  98% { clip-path: inset(25% 0 60% 0); transform: translate(3px, 0); }
+  99% { clip-path: inset(55% 0 30% 0); transform: translate(-2px, 0); }
 }
-.glitch { position: relative; }
-.glitch::before,.glitch::after {
+@keyframes glitch2 {
+  0%,90%,100% { clip-path: inset(100% 0 0 0); transform: translate(0,0); }
+  91% { clip-path: inset(60% 0 25% 0); transform: translate(4px, 0); }
+  92% { clip-path: inset(15% 0 70% 0); transform: translate(-4px, 0); }
+  93% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); }
+  94% { clip-path: inset(35% 0 50% 0); transform: translate(-3px, 0); }
+  95% { clip-path: inset(5% 0 88% 0); transform: translate(3px, 0); }
+}
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
   content: attr(data-text);
   position: absolute; left: 0; top: 0;
-  width: 100%;
+  width: 100%; height: 100%;
   font-family: inherit; font-size: inherit; font-weight: inherit;
+  letter-spacing: inherit;
 }
-.glitch::before { color: var(--red); animation: glitch 3s infinite; animation-delay: 0.5s; }
-.glitch::after { color: var(--accent2); animation: glitch 3s infinite; animation-delay: 1s; }
+.glitch::before { color: var(--red); animation: glitch1 4s infinite; z-index: -1; }
+.glitch::after  { color: var(--accent2); animation: glitch2 4s infinite; animation-delay: 0.3s; z-index: -1; }
+.terminal {
+  background: #0a0812;
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  max-width: 580px;
+  margin: 2.5rem auto 0;
+  text-align: left;
+  box-shadow: var(--glow), 0 20px 60px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.terminal-bar {
+  background: var(--bg-card);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.terminal-btn { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-btn.r { background: #f43f5e; }
+.terminal-btn.y { background: #f59e0b; }
+.terminal-btn.g { background: #22c55e; }
+.terminal-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-left: 6px;
+}
+.terminal-body {
+  padding: 18px 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  min-height: 180px;
+}
+.t-line { display: flex; gap: 8px; flex-wrap: wrap; }
+.t-prompt { color: var(--accent); flex-shrink: 0; }
+.t-cmd { color: var(--accent2); }
+.t-out { color: var(--text-secondary); padding-left: 0; display: block; margin-bottom: 4px; }
+.t-out.hi { color: var(--accent); }
+.t-out.red { color: var(--red); }
+.t-out.dim { color: var(--text-muted); }
+.t-cursor-blink { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 0.9s infinite; vertical-align: middle; }
+
 </style>
 </head>
 <body>
@@ -581,7 +656,24 @@ footer {
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#home" class="nav-logo">DG<span>.</span></a>
+  <a href="#home" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+      <!-- Hexagon background -->
+      <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.6"/>
+      <polygon points="22,6 36,14 36,30 22,38 8,30 8,14" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="0.6" opacity="0.4"/>
+      <!-- Corner brackets hacker style -->
+      <polyline points="5,13 2,13 2,10" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <polyline points="39,13 42,13 42,10" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <polyline points="5,31 2,31 2,34" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <polyline points="39,31 42,31 42,34" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <!-- DG text -->
+      <text x="22" y="27" font-family="Orbitron, monospace" font-size="13" font-weight="900" fill="var(--accent)" text-anchor="middle" letter-spacing="1" style="filter:drop-shadow(0 0 6px var(--accent))">DG</text>
+      <!-- Scan line decoration -->
+      <line x1="4" y1="22" x2="10" y2="22" stroke="var(--accent2)" stroke-width="0.8" opacity="0.7"/>
+      <line x1="34" y1="22" x2="40" y2="22" stroke="var(--accent2)" stroke-width="0.8" opacity="0.7"/>
+    </svg>
+    <span style="font-family:'Orbitron',monospace;font-size:0.95rem;font-weight:700;color:var(--accent);letter-spacing:3px;display:none;">DG<span style="color:var(--text-primary);">.</span></span>
+  </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">//about</a></li>
     <li><a href="#platforms">//targets</a></li>
@@ -603,7 +695,7 @@ footer {
   <div class="hero-bg-text">SECURITY</div>
   <div class="hero-content">
     <div class="hero-badge">
-      ● Active Bug Hunter
+      Active Bug Hunter
     </div>
     <div class="hero-name">
       <span class="first glitch" data-text="DEEP">DEEP</span>
@@ -677,11 +769,21 @@ footer {
           <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
         </div>
       </div>
+
+      <!-- TERMINAL WIDGET -->
+      <div class="terminal" style="margin-top:2.5rem;">
+        <div class="terminal-bar">
+          <div class="terminal-btn r"></div>
+          <div class="terminal-btn y"></div>
+          <div class="terminal-btn g"></div>
+          <span class="terminal-title">deep@kali:~$</span>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+
     </div>
   </div>
 </section>
-
-<!-- PLATFORMS -->
 <section id="platforms" class="platforms-section">
   <div class="container">
     <p class="section-label reveal"># targets_secured</p>
@@ -898,10 +1000,10 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-text">
-    &copy; 2025 <span>Deep Ghusani</span> · Security Analyst & Bug Bounty Hunter · Built with ❤️ &amp; ☕
+    &copy; <span style="color:var(--accent2);">2026</span> <span>Deep Ghusani</span> · <span style="color:var(--accent);">Security Analyst</span> &amp; <span style="color:var(--red);">Bug Bounty Hunter</span> · Built with <span style="color:var(--red);">❤️</span> &amp; <span style="color:#f59e0b;">☕</span>
   </div>
-  <div class="footer-text" style="margin-top:8px;opacity:0.5;">
-    Responsible Disclosure · Ethical Hacking Only · <span>hack the planet 🌍</span>
+  <div class="footer-text" style="margin-top:8px;opacity:0.7;">
+    <span style="color:var(--accent2);">Responsible Disclosure</span> · <span style="color:var(--accent);">Ethical Hacking Only</span> · <span style="color:var(--red);">hack the planet 🌍</span>
   </div>
 </footer>
 
@@ -1016,6 +1118,133 @@ window.addEventListener('scroll', () => {
     ? '1px solid var(--border-bright)'
     : '1px solid var(--border)';
 });
+
+/* ===== ACTIVE NAV HIGHLIGHT ===== */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+const activateNav = () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+  });
+  navAs.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+};
+window.addEventListener('scroll', activateNav);
+activateNav();
+
+/* ===== TERMINAL WIDGET ===== */
+(function() {
+  const script = [
+    { cmd: 'whoami',
+      out: [
+        { t: 'deep_ghusani', c: 'hi' },
+        { t: '// Security Analyst & Bug Bounty Hunter', c: 'dim' }
+      ]
+    },
+    { cmd: 'ls findings/',
+      out: [
+        { t: '📁 critical/    📁 high/    📁 medium/', c: '' },
+        { t: '  ├─ idor_delete_service_account.md', c: 'hi' },
+        { t: '  ├─ privilege_escalation_module.md', c: 'hi' },
+        { t: '  ├─ ai_module_33k_data_leak.md', c: 'red' },
+        { t: '  └─ stored_xss_account_takeover.md', c: '' }
+      ]
+    },
+    { cmd: 'cat stats.json',
+      out: [
+        { t: '{', c: '' },
+        { t: '  "bugs_found": "120+",', c: 'hi' },
+        { t: '  "websites_secured": "50+",', c: 'hi' },
+        { t: '  "severity": ["CRITICAL", "HIGH", "MEDIUM"]', c: 'red' },
+        { t: '}', c: '' }
+      ]
+    },
+    { cmd: 'ping -c 1 hackers.planet',
+      out: [
+        { t: 'PING hackers.planet: 56 data bytes', c: 'dim' },
+        { t: '64 bytes from 🌍 icmp_seq=1 ttl=64 time=0.31ms', c: 'hi' },
+        { t: '// hack the planet 🔐', c: 'dim' }
+      ]
+    }
+  ];
+
+  const tbody = document.getElementById('terminalBody');
+  if (!tbody) return;
+
+  let stepIndex = 0;
+
+  function addLine(html, cls) {
+    const el = document.createElement('div');
+    el.className = cls || '';
+    el.innerHTML = html;
+    tbody.appendChild(el);
+    tbody.scrollTop = tbody.scrollHeight;
+  }
+
+  function typeCommand(cmdStr, done) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+    const prompt = document.createElement('span');
+    prompt.className = 't-prompt';
+    prompt.textContent = 'deep@kali:~$';
+    const cmdSpan = document.createElement('span');
+    cmdSpan.className = 't-cmd';
+    const cursor = document.createElement('span');
+    cursor.className = 't-cursor-blink';
+    row.appendChild(prompt);
+    row.appendChild(cmdSpan);
+    row.appendChild(cursor);
+    tbody.appendChild(row);
+    tbody.scrollTop = tbody.scrollHeight;
+
+    let i = 0;
+    const iv = setInterval(function() {
+      cmdSpan.textContent += cmdStr[i];
+      i++;
+      if (i >= cmdStr.length) {
+        clearInterval(iv);
+        cursor.remove();
+        setTimeout(done, 400);
+      }
+    }, 70);
+  }
+
+  function showOutput(lines, done) {
+    let i = 0;
+    function next() {
+      if (i >= lines.length) { setTimeout(done, 700); return; }
+      const l = lines[i++];
+      const el = document.createElement('div');
+      el.className = 't-out' + (l.c ? ' ' + l.c : '');
+      el.textContent = l.t;
+      tbody.appendChild(el);
+      tbody.scrollTop = tbody.scrollHeight;
+      setTimeout(next, 180);
+    }
+    next();
+  }
+
+  function runNext() {
+    if (stepIndex >= script.length) {
+      stepIndex = 0;
+      setTimeout(function() {
+        tbody.innerHTML = '';
+        runNext();
+      }, 1500);
+      return;
+    }
+    const step = script[stepIndex++];
+    typeCommand(step.cmd, function() {
+      showOutput(step.out, runNext);
+    });
+  }
+
+  setTimeout(runNext, 1000);
+})();
+
 </script>
 </body>
 </html>
